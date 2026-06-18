@@ -60,7 +60,7 @@ function TodoForm() {
 
   return (
     <div className='container'>
-        <h2>TODO APP</h2>
+        <h2>ToDo App</h2>
         <form className='form-group' onSubmit={handleSubmit}>
             <input type="text" ref={inputRef} placeholder='Enter your todo list' className='form-control' value={input} onChange={(e)=>setInput(e.target.value)}/>
              <button onClick={addTodo}>{editId ? 'EDIT' : 'ADD'}</button>{/*editId is changed when edit button clicked */}
