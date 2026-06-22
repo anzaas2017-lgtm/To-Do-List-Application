@@ -3,9 +3,12 @@ import '../styles/todo.css'
 import { FiEdit } from "react-icons/fi";
 import { IoMdDoneAll } from "react-icons/io";
 import { MdDelete } from "react-icons/md";
+import { useNavigate } from 'react-router-dom';
 
 
 function TodoForm() {
+    const navigate=useNavigate();
+
     const [input,setInput]=useState('')
     const [data,setData] = useState([])
     const [editId,setEditId] = useState(0)//to store id which we want to edit
@@ -57,10 +60,14 @@ function TodoForm() {
         setInput(editTodo.list)
         setEditId(editTodo.id)
     }
-
+     const handleLogout = () => {
+    localStorage.removeItem("isLoggedIn");
+    alert("Logged Out Successfully");
+    navigate("/");
+  };
   return (
     <div className='container'>
-        <h2>ToDo App</h2>
+        <h2> ToDo App</h2>
         <form className='form-group' onSubmit={handleSubmit}>
             <input type="text" ref={inputRef} placeholder='Enter your todo list' className='form-control' value={input} onChange={(e)=>setInput(e.target.value)}/>
              <button onClick={addTodo}>{editId ? 'EDIT' : 'ADD'}</button>{/*editId is changed when edit button clicked */}
@@ -78,6 +85,7 @@ function TodoForm() {
                 ))}
                 </ul>          
         </div>
+        <button className="btn-logout" onClick={handleLogout}>Logout</button>
     </div>
   )
 }
